@@ -1,78 +1,276 @@
--- ==========================================
--- 03_dados.sql: INSERÇÃO DE DADOS INICIAIS (SEED)
--- ==========================================
+SET session_replication_role = replica;
 
-INSERT INTO public.competicoes (id, nome) VALUES 
-    (4, 'SuperCopa'),
-    (5, 'Superliga'),
-    (6, 'Copa Brasil')
-ON CONFLICT (id) DO NOTHING;
+--
+-- PostgreSQL database dump
+--
 
-INSERT INTO public.adversarios (id, time, nivel, estado, cidade, ginasio) VALUES 
-    (1, 'ABEL Moda Vôlei Brusque', 'desafiante', 'SC', 'Brusque', 'Sesi Brusque'),
-    (2, 'Batavo Mackenzie', 'competitiva', 'MG', 'Belo Horizonte', 'Ginásio do Mackenzie'),
-    (3, 'Brasília Vôlei', 'desafiante', 'DF', 'Brasília', 'Ginásio Sesi Taguatinga'),
-    (4, 'Esporte Clube Pinheiros', 'desafiante', 'SP', 'São Paulo', 'Ginásio Henrique Villaboim'),
-    (5, 'Fluminense', 'competitiva', 'RJ', 'Rio de Janeiro', 'Ginásio da Hebraica'),
-    (6, 'Gerdau Minas', 'favorita', 'MG', 'Belo Horizonte', 'Arena UniBH'),
-    (7, 'Osasco São Cristóvão Saúde', 'favorita', 'SP', 'Osasco', 'Ginásio José Liberatti'),
-    (8, 'Paulistano Barueri', 'desafiante', 'SP', 'Barueri', 'Sportville'),
-    (9, 'Sancor Seguros Vôlei Londrina', 'competitiva', 'PR', 'Londrina', 'Ginásio Moringão'),
-    (10, 'Sesc RJ Flamengo', 'favorita', 'RJ', 'Rio de Janeiro', 'Ginásio do Tijuca Tênis Clube'),
-    (11, 'Sesi Vôlei Bauru', 'competitiva', 'SP', 'Bauru', 'Arena Paulo Skaf')
-ON CONFLICT (id) DO NOTHING;
+-- \restrict Vr5vlX6DLZUiDFBEhR2D0oVGQgyjoxNLLCEeBVils2ZIeA0rXmJxzq1eYn1Ckii
 
-INSERT INTO public.jogadoras (id, nome, data_nasc, nacionalidade, numero_camisa, posicao, altura) VALUES 
-    (16, 'Macris', '1989-03-03', 'Brasil', 3, 'levantadora', 1.78),
-    (17, 'Fabiola', '1983-02-03', 'Brasil', 14, 'levantadora', 1.85),
-    (18, 'Milla', '1992-05-12', 'Brasil', 20, 'levantadora', 1.76),
-    (19, 'Sabrina', '1996-04-09', 'Brasil', 9, 'oposta', 1.84),
-    (20, 'Carla', '1992-01-17', 'Brasil', 13, 'oposta', 1.74),
-    (21, 'Sofya Kuznetsova', '1999-10-31', 'Rússia', 7, 'ponteira', 1.85),
-    (22, 'Michele Pavão', '1986-10-30', 'Brasil', 10, 'ponteira', 1.79),
-    (23, 'Andrea Mitrovic', '1999-06-03', 'Canadá', 11, 'ponteira', 1.87),
-    (24, 'Drussyla', '1996-07-01', 'Brasil', 15, 'ponteira', 1.84),
-    (25, 'Adenízia', '1986-12-18', 'Brasil', 5, 'central', 1.89),
-    (26, 'Lara Nobre', '1989-02-11', 'Brasil', 8, 'central', 1.88),
-    (27, 'Lanna', '2000-01-04', 'Brasil', 18, 'central', 1.89),
-    (28, 'Ana Carolina', '2004-01-01', 'Brasil', 19, 'central', 1.83),
-    (29, 'Natinha', '1997-04-10', 'Brasil', 2, 'líbero', 1.62),
-    (30, 'Suelen', '1987-10-04', 'Brasil', 17, 'líbero', 1.71)
-ON CONFLICT (id) DO NOTHING;
+-- Dumped from database version 17.11
+-- Dumped by pg_dump version 17.12
 
--- Ajustei os inserts para já conter a cidade/ginasio que fizemos no update
-INSERT INTO public.partidas (id, data_partida, sets_time, sets_adversario, id_adversario, id_competicao, mando, cidade, ginasio, mvp_externo) VALUES 
-    (1, '2026-10-16', 0, 0, 7, 4, 'neutro', 'São Luís do Maranhão', 'Arena Castelinho', 'Tiffany | Osasco'),
-    (2, '2026-10-20', 0, 0, 4, 5, 'casa', 'Uberlândia', 'Arena Dentil', NULL),
-    (3, '2026-10-24', 0, 0, 1, 5, 'fora', 'Brusque', 'Sesi Brusque', NULL),
-    (4, '2026-10-30', 0, 0, 8, 5, 'casa', 'Uberlândia', 'Arena Dentil', NULL),
-    (5, '2026-11-07', 0, 0, 3, 5, 'fora', 'Brasília', 'Ginásio Sesi Taguatinga', NULL),
-    (6, '2026-11-13', 0, 0, 2, 5, 'casa', 'Uberlândia', 'Arena Dentil', NULL),
-    (7, '2026-11-18', 0, 0, 9, 5, 'fora', 'Londrina', 'Ginásio Moringão', NULL),
-    (8, '2026-11-24', 0, 0, 5, 5, 'casa', 'Uberlândia', 'Arena Dentil', NULL),
-    (9, '2026-11-27', 0, 0, 7, 5, 'casa', 'Uberlândia', 'Arena Dentil', NULL),
-    (10, '2026-12-04', 0, 0, 11, 5, 'fora', 'Bauru', 'Arena Paulo Skaf', NULL),
-    (11, '2026-12-14', 0, 0, 10, 5, 'fora', 'Rio de Janeiro', 'Ginásio do Tijuca Tênis Clube', NULL),
-    (12, '2026-12-21', 0, 0, 6, 5, 'fora', 'Belo Horizonte', 'Arena UniBH', NULL)
-ON CONFLICT (id) DO NOTHING;
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
 
-INSERT INTO public.participacoes (id_partida, id_jogadora, ataques, bloqueios, aces, passes_total, passes_positivos, passes_perfeitos, defesas, erros) VALUES 
-    (1, 29, 0, 0, 0, 0, 0.00, 0.00, 11, 0),
-    (1, 16, 0, 0, 0, 0, 0.00, 0.00, 4, 0),
-    (1, 25, 3, 4, 0, 0, 0.00, 0.00, 0, 2),
-    (1, 21, 6, 0, 0, 0, 0.00, 0.00, 2, 5),
-    (1, 26, 1, 2, 0, 0, 0.00, 0.00, 2, 1),
-    (1, 19, 16, 0, 1, 0, 0.00, 0.00, 8, 4),
-    (1, 22, 5, 2, 0, 0, 0.00, 0.00, 7, 5),
-    (1, 23, 3, 0, 1, 0, 0.00, 0.00, 6, 4),
-    (1, 17, 0, 0, 0, 0, 0.00, 0.00, 5, 0),
-    (1, 24, 0, 0, 0, 0, 0.00, 0.00, 0, 0),
-    (1, 27, 2, 1, 0, 0, 0.00, 0.00, 0, 1)
-ON CONFLICT ON CONSTRAINT unique_jogadora_partida DO NOTHING;
+--
+-- Data for Name: adversarios; Type: TABLE DATA; Schema: public; Owner: postgres
+--
 
--- Ajustando sequências
-SELECT setval('competicoes_id_seq', (SELECT COALESCE(MAX(id), 1) FROM competicoes));
-SELECT setval('adversarios_id_seq', (SELECT COALESCE(MAX(id), 1) FROM adversarios));
-SELECT setval('jogadoras_id_seq', (SELECT COALESCE(MAX(id), 1) FROM jogadoras));
-SELECT setval('partidas_id_seq', (SELECT COALESCE(MAX(id), 1) FROM partidas));
-SELECT setval('participacoes_id_seq', (SELECT COALESCE(MAX(id), 1) FROM participacoes));
+INSERT INTO "public"."adversarios" ("id", "time", "nivel", "estado", "ginasio", "cidade") VALUES
+	(1, 'ABEL Moda Vôlei Brusque', 'desafiante', 'SC', 'Sesi Brusque', 'Brusque'),
+	(2, 'Batavo Mackenzie', 'competitiva', 'MG', 'Ginásio do Mackenzie', 'Belo Horizonte'),
+	(3, 'Brasília Vôlei', 'desafiante', 'DF', 'Ginásio Sesi Taguatinga', 'Brasília'),
+	(4, 'Esporte Clube Pinheiros', 'desafiante', 'SP', 'Ginásio Henrique Villaboim', 'São Paulo'),
+	(5, 'Fluminense', 'competitiva', 'RJ', 'Ginásio da Hebraica', 'Rio de Janeiro'),
+	(6, 'Gerdau Minas', 'favorita', 'MG', 'Arena UniBH', 'Belo Horizonte'),
+	(7, 'Osasco São Cristóvão Saúde', 'favorita', 'SP', 'Ginásio José Liberatti', 'Osasco'),
+	(8, 'Paulistano Barueri', 'desafiante', 'SP', 'Sportville', 'Barueri'),
+	(9, 'Sancor Seguros Vôlei Londrina', 'competitiva', 'PR', 'Ginásio Moringão', 'Londrina'),
+	(10, 'Sesc RJ Flamengo', 'favorita', 'RJ', 'Ginásio do Tijuca Tênis Clube', 'Rio de Janeiro'),
+	(11, 'Sesi Vôlei Bauru', 'competitiva', 'SP', 'Arena Paulo Skaf', 'Bauru');
+
+
+--
+-- Data for Name: competicoes; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."competicoes" ("id", "nome") VALUES
+	(4, 'SuperCopa'),
+	(5, 'Superliga'),
+	(6, 'Copa Brasil');
+
+
+--
+-- Data for Name: jogadoras; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."jogadoras" ("id", "nome", "data_nasc", "nacionalidade", "numero_camisa", "posicao", "altura") VALUES
+	(16, 'Macris', '1989-03-03', 'Brasil', 3, 'levantadora', 1.78),
+	(17, 'Fabiola', '1983-02-03', 'Brasil', 14, 'levantadora', 1.85),
+	(18, 'Milla', '1992-05-12', 'Brasil', 20, 'levantadora', 1.76),
+	(19, 'Sabrina', '1996-04-09', 'Brasil', 9, 'oposta', 1.84),
+	(20, 'Carla', '1992-01-17', 'Brasil', 13, 'oposta', 1.74),
+	(21, 'Sofya Kuznetsova', '1999-10-31', 'Rússia', 7, 'ponteira', 1.85),
+	(22, 'Michele Pavão', '1986-10-30', 'Brasil', 10, 'ponteira', 1.79),
+	(23, 'Andrea Mitrovic', '1999-06-03', 'Canadá', 11, 'ponteira', 1.87),
+	(24, 'Drussyla', '1996-07-01', 'Brasil', 15, 'ponteira', 1.84),
+	(25, 'Adenízia', '1986-12-18', 'Brasil', 5, 'central', 1.89),
+	(26, 'Lara Nobre', '1989-02-11', 'Brasil', 8, 'central', 1.88),
+	(27, 'Lanna', '2000-01-04', 'Brasil', 18, 'central', 1.89),
+	(28, 'Ana Carolina', '2004-01-01', 'Brasil', 19, 'central', 1.83),
+	(29, 'Natinha', '1997-04-10', 'Brasil', 2, 'líbero', 1.62),
+	(30, 'Suelen', '1987-10-04', 'Brasil', 17, 'líbero', 1.71);
+
+
+--
+-- Data for Name: partidas; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."partidas" ("id", "data_partida", "sets_time", "sets_adversario", "id_adversario", "id_competicao", "mando", "id_mvp", "cidade", "ginasio", "mvp_externo", "atualizado_em") VALUES
+	(2, '2026-10-20', 3, 0, 4, 5, 'casa', 17, 'Uberlândia', 'Arena Dentil', NULL, '2026-10-21 11:47:04.464572'),
+	(1, '2026-10-16', 0, 3, 7, 4, 'neutro', NULL, 'São Luís do Maranhão', 'Arena Castelinho', 'Tiffany', '2026-10-21 11:47:21.612617'),
+	(3, '2026-10-24', 3, 1, 1, 5, 'fora', 25, 'Brusque', 'Sesi Brusque', NULL, '2026-10-26 14:35:42.396038'),
+	(4, '2026-10-30', 3, 0, 8, 5, 'casa', 27, 'Uberlândia', 'Arena Dentil', NULL, '2026-11-02 13:08:54.80229'),
+	(6, '2026-11-13', 1, 3, 2, 5, 'casa', NULL, 'Uberlândia', 'Arena Dentil', 'Lia Rosa', '2026-12-23 13:34:05.53187'),
+	(7, '2026-11-18', 3, 0, 9, 5, 'fora', 23, 'Londrina', 'Ginásio Moringão', NULL, '2026-12-23 13:36:23.85737'),
+	(5, '2026-11-07', 3, 1, 3, 5, 'fora', 16, 'Brasília', 'Ginásio Sesi Taguatinga', NULL, '2026-12-23 13:37:43.394895'),
+	(8, '2026-11-24', 3, 2, 5, 5, 'casa', 16, 'Uberlândia', 'Arena Dentil', NULL, '2026-12-23 13:39:03.333469'),
+	(10, '2026-12-04', 0, 3, 11, 5, 'fora', NULL, 'Bauru', 'Arena Paulo Skaf', 'Fingall', '2026-12-23 13:40:19.066762'),
+	(9, '2026-11-27', 3, 0, 7, 5, 'casa', 27, 'Uberlândia', 'Arena Dentil', NULL, '2026-12-23 13:43:18.086736'),
+	(11, '2026-12-14', 1, 3, 10, 5, 'fora', NULL, 'Rio de Janeiro', 'Ginásio do Tijuca Tênis Clube', 'Laís', '2026-12-23 13:44:35.961907'),
+	(12, '2026-12-21', 1, 3, 6, 5, 'fora', NULL, 'Belo Horizonte', 'Arena UniBH', 'Nyeme', '2026-12-23 13:45:53.395159');
+
+
+--
+-- Data for Name: participacoes; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+INSERT INTO "public"."participacoes" ("id", "id_partida", "id_jogadora", "ataques", "bloqueios", "aces", "passes_total", "passes_positivos", "passes_perfeitos", "defesas", "erros", "atualizado_em") VALUES
+	(2, 1, 16, 0, 0, 0, 0, 0.00, 0.00, 4, 0, '2026-10-18 21:38:20.889562'),
+	(3, 1, 25, 3, 4, 0, 0, 0.00, 0.00, 0, 2, '2026-10-18 21:38:20.889562'),
+	(5, 1, 26, 1, 2, 0, 0, 0.00, 0.00, 2, 1, '2026-10-18 21:38:20.889562'),
+	(6, 1, 19, 16, 0, 1, 0, 0.00, 0.00, 8, 4, '2026-10-18 21:38:20.889562'),
+	(9, 1, 17, 0, 0, 0, 0, 0.00, 0.00, 5, 0, '2026-10-18 21:38:20.889562'),
+	(11, 1, 27, 2, 1, 0, 0, 0.00, 0.00, 0, 1, '2026-10-18 21:38:20.889562'),
+	(82, 7, 29, 0, 0, 0, 22, 59.00, 23.00, 7, 1, '2026-12-23 13:36:23.85737'),
+	(83, 7, 25, 4, 3, 1, 0, 0.00, 0.00, 5, 0, '2026-12-23 13:36:23.85737'),
+	(1, 1, 29, 0, 0, 0, 8, 88.00, 75.00, 11, 0, '2026-10-18 21:41:49.014322'),
+	(84, 7, 19, 10, 0, 1, 0, 0.00, 0.00, 5, 4, '2026-12-23 13:36:23.85737'),
+	(85, 7, 22, 9, 0, 2, 15, 60.00, 40.00, 8, 0, '2026-12-23 13:36:23.85737'),
+	(4, 1, 21, 6, 0, 0, 12, 50.00, 8.00, 2, 5, '2026-10-18 21:42:37.652278'),
+	(86, 7, 23, 18, 0, 0, 18, 28.00, 6.00, 7, 4, '2026-12-23 13:36:23.85737'),
+	(7, 1, 22, 5, 2, 0, 20, 65.00, 0.00, 7, 5, '2026-10-18 21:43:13.629147'),
+	(87, 7, 17, 2, 0, 2, 0, 0.00, 0.00, 9, 2, '2026-12-23 13:36:23.85737'),
+	(88, 7, 27, 5, 0, 1, 0, 0.00, 0.00, 4, 3, '2026-12-23 13:36:23.85737'),
+	(8, 1, 23, 3, 0, 1, 19, 53.00, 21.00, 6, 4, '2026-10-18 21:43:45.483552'),
+	(89, 7, 18, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-12-23 13:36:23.85737'),
+	(90, 8, 29, 0, 0, 0, 30, 56.00, 40.00, 13, 0, '2026-12-23 13:39:03.333469'),
+	(10, 1, 24, 0, 0, 0, 2, 100.00, 100.00, 0, 0, '2026-10-18 21:44:27.562367'),
+	(12, 2, 16, 0, 0, 0, 17, 65.00, 41.00, 9, 0, '2026-10-21 11:52:45.191745'),
+	(13, 2, 25, 3, 2, 1, 0, 0.00, 0.00, 2, 0, '2026-10-21 11:56:15.035872'),
+	(14, 2, 26, 3, 2, 0, 0, 0.00, 0.00, 3, 1, '2026-10-21 12:00:00.628863'),
+	(15, 2, 19, 15, 2, 1, 0, 0.00, 0.00, 6, 6, '2026-10-21 09:01:05'),
+	(16, 2, 22, 6, 2, 1, 13, 69.00, 38.00, 9, 1, '2026-10-21 09:02:37'),
+	(17, 2, 23, 9, 1, 0, 18, 56.00, 28.00, 9, 3, '2026-10-21 09:03:47'),
+	(18, 2, 17, 2, 2, 2, 0, 0.00, 0.00, 8, 2, '2026-10-21 09:05:03'),
+	(19, 2, 24, 3, 0, 0, 3, 67.00, 0.00, 3, 1, '2026-10-21 09:06:16'),
+	(20, 2, 27, 2, 1, 0, 0, 0.00, 0.00, 0, 1, '2026-10-21 09:08:08'),
+	(21, 2, 28, 1, 1, 0, 0, 0.00, 0.00, 0, 0, '2026-10-21 09:08:57'),
+	(22, 3, 29, 0, 0, 0, 19, 57.00, 26.00, 14, 1, '2026-10-26 11:24:32'),
+	(23, 3, 16, 0, 0, 2, 0, 0.00, 0.00, 5, 0, '2026-10-26 11:25:44'),
+	(24, 3, 25, 10, 7, 1, 0, 0.00, 0.00, 3, 3, '2026-10-26 11:27:21'),
+	(25, 3, 21, 1, 1, 0, 3, 0.00, 0.00, 0, 1, '2026-10-26 11:28:23'),
+	(26, 3, 26, 1, 0, 0, 0, 0.00, 0.00, 1, 3, '2026-10-26 11:29:29'),
+	(27, 3, 19, 19, 3, 1, 0, 0.00, 0.00, 10, 4, '2026-10-26 11:30:34'),
+	(28, 3, 22, 2, 0, 0, 15, 53.00, 27.00, 8, 3, '2026-10-26 11:31:43'),
+	(29, 3, 23, 12, 2, 1, 19, 53.00, 26.00, 12, 2, '2026-10-26 11:32:47'),
+	(30, 3, 24, 6, 2, 1, 17, 47.00, 18.00, 10, 2, '2026-10-26 11:33:45'),
+	(31, 3, 27, 2, 3, 1, 0, 0.00, 0.00, 0, 3, '2026-10-26 11:34:28'),
+	(32, 4, 29, 0, 0, 0, 11, 73.00, 36.00, 2, 1, '2026-11-02 13:07:46.56316'),
+	(33, 4, 16, 0, 1, 0, 0, 0.00, 0.00, 8, 1, '2026-11-02 13:07:46.56316'),
+	(34, 4, 25, 5, 0, 1, 0, 0.00, 0.00, 1, 2, '2026-11-02 13:07:46.56316'),
+	(35, 4, 21, 11, 0, 0, 17, 35.00, 24.00, 9, 6, '2026-11-02 13:07:46.56316'),
+	(36, 4, 19, 11, 0, 2, 0, 0.00, 0.00, 8, 1, '2026-11-02 13:07:46.56316'),
+	(37, 4, 23, 2, 1, 0, 5, 40.00, 0.00, 0, 2, '2026-11-02 13:07:46.56316'),
+	(38, 4, 20, 2, 0, 0, 0, 0.00, 0.00, 2, 2, '2026-11-02 13:07:46.56316'),
+	(39, 4, 24, 4, 0, 0, 15, 60.00, 33.00, 9, 1, '2026-11-02 13:07:46.56316'),
+	(40, 4, 30, 0, 0, 0, 0, 0.00, 0.00, 1, 0, '2026-11-02 13:07:46.56316'),
+	(41, 4, 27, 7, 4, 0, 0, 0.00, 0.00, 2, 1, '2026-11-02 13:07:46.56316'),
+	(42, 4, 28, 1, 1, 0, 0, 0.00, 0.00, 1, 1, '2026-11-02 13:07:46.56316'),
+	(43, 4, 18, 0, 0, 0, 0, 0.00, 0.00, 2, 0, '2026-11-02 13:07:46.56316'),
+	(44, 5, 29, 0, 0, 0, 13, 54.00, 23.00, 6, 0, '2026-11-08 21:26:19.737404'),
+	(45, 5, 16, 2, 0, 0, 0, 0.00, 0.00, 8, 1, '2026-11-08 21:26:19.737404'),
+	(46, 5, 25, 9, 3, 0, 0, 0.00, 0.00, 5, 3, '2026-11-08 21:26:19.737404'),
+	(47, 5, 21, 2, 1, 0, 8, 12.00, 0.00, 2, 2, '2026-11-08 21:26:19.737404'),
+	(48, 5, 19, 25, 2, 1, 0, 0.00, 0.00, 11, 7, '2026-11-08 21:26:19.737404'),
+	(49, 5, 22, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-11-08 21:26:19.737404'),
+	(50, 5, 23, 7, 2, 1, 13, 77.00, 46.00, 12, 3, '2026-11-08 21:26:19.737404'),
+	(51, 5, 17, 0, 0, 0, 0, 0.00, 0.00, 1, 0, '2026-11-08 21:26:19.737404'),
+	(52, 5, 24, 7, 1, 0, 30, 67.00, 33.00, 8, 4, '2026-11-08 21:26:19.737404'),
+	(53, 5, 30, 0, 0, 0, 0, 0.00, 0.00, 9, 0, '2026-11-08 21:26:19.737404'),
+	(54, 5, 27, 5, 1, 4, 0, 0.00, 0.00, 6, 3, '2026-11-08 21:26:19.737404'),
+	(55, 5, 18, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-11-08 21:26:19.737404'),
+	(56, 6, 29, 0, 0, 0, 27, 56.00, 30.00, 6, 0, '2026-12-22 10:47:27.419474'),
+	(57, 6, 16, 0, 0, 2, 0, 0.00, 0.00, 16, 1, '2026-12-22 10:47:27.419474'),
+	(58, 6, 25, 9, 9, 0, 0, 0.00, 0.00, 7, 5, '2026-12-22 10:47:27.419474'),
+	(59, 6, 19, 15, 1, 0, 0, 0.00, 0.00, 13, 9, '2026-12-22 10:47:27.419474'),
+	(60, 6, 22, 0, 0, 0, 7, 86.00, 71.00, 2, 0, '2026-12-22 10:47:27.419474'),
+	(61, 6, 23, 16, 0, 0, 24, 57.00, 28.00, 13, 3, '2026-12-22 10:47:27.419474'),
+	(62, 6, 20, 2, 0, 0, 0, 0.00, 0.00, 2, 1, '2026-12-22 10:47:27.419474'),
+	(63, 6, 17, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-12-22 10:47:27.419474'),
+	(64, 6, 24, 8, 3, 0, 36, 47.00, 22.00, 18, 4, '2026-12-22 10:47:27.419474'),
+	(65, 6, 30, 0, 0, 0, 0, 0.00, 0.00, 9, 0, '2026-12-22 10:47:27.419474'),
+	(66, 6, 27, 4, 0, 1, 0, 0.00, 0.00, 4, 1, '2026-12-22 10:47:27.419474'),
+	(67, 6, 28, 4, 0, 0, 0, 0.00, 0.00, 2, 3, '2026-12-22 10:47:27.419474'),
+	(68, 6, 18, 0, 0, 1, 0, 0.00, 0.00, 0, 0, '2026-12-22 10:47:27.419474'),
+	(91, 8, 16, 0, 0, 0, 0, 0.00, 0.00, 5, 0, '2026-12-23 13:39:03.333469'),
+	(92, 8, 25, 10, 6, 0, 0, 0.00, 0.00, 5, 1, '2026-12-23 13:39:03.333469'),
+	(93, 8, 21, 20, 1, 0, 14, 36.00, 0.00, 8, 6, '2026-12-23 13:39:03.333469'),
+	(94, 8, 26, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-12-23 13:39:03.333469'),
+	(95, 8, 19, 18, 1, 1, 0, 0.00, 0.00, 21, 3, '2026-12-23 13:39:03.333469'),
+	(96, 8, 22, 5, 3, 1, 22, 59.00, 23.00, 12, 4, '2026-12-23 13:39:03.333469'),
+	(97, 8, 23, 5, 0, 0, 5, 60.00, 20.00, 0, 0, '2026-12-23 13:39:03.333469'),
+	(98, 8, 20, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-12-23 13:39:03.333469'),
+	(99, 8, 17, 1, 1, 0, 0, 0.00, 0.00, 8, 2, '2026-12-23 13:39:03.333469'),
+	(100, 8, 30, 0, 0, 0, 2, 0.00, 0.00, 3, 0, '2026-12-23 13:39:03.333469'),
+	(101, 8, 27, 6, 2, 1, 0, 0.00, 0.00, 2, 2, '2026-12-23 13:39:03.333469'),
+	(102, 8, 18, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-12-23 13:39:03.333469'),
+	(103, 10, 29, 0, 0, 0, 21, 67.00, 43.00, 9, 2, '2026-12-23 13:40:19.066762'),
+	(104, 10, 25, 5, 0, 1, 0, 0.00, 0.00, 1, 3, '2026-12-23 13:40:19.066762'),
+	(105, 10, 21, 2, 0, 0, 7, 56.00, 14.00, 0, 1, '2026-12-23 13:40:19.066762'),
+	(106, 10, 26, 2, 2, 0, 0, 0.00, 0.00, 3, 1, '2026-12-23 13:40:19.066762'),
+	(107, 10, 19, 14, 2, 0, 0, 0.00, 0.00, 14, 4, '2026-12-23 13:40:19.066762'),
+	(108, 10, 22, 1, 1, 2, 10, 70.00, 30.00, 6, 1, '2026-12-23 13:40:19.066762'),
+	(109, 10, 23, 0, 0, 1, 14, 28.00, 14.00, 2, 1, '2026-12-23 13:40:19.066762'),
+	(110, 10, 20, 2, 0, 0, 0, 0.00, 0.00, 1, 0, '2026-12-23 13:40:19.066762'),
+	(111, 10, 17, 0, 0, 0, 0, 0.00, 0.00, 8, 0, '2026-12-23 13:40:19.066762'),
+	(112, 10, 24, 4, 0, 0, 14, 64.00, 36.00, 7, 5, '2026-12-23 13:40:19.066762'),
+	(113, 10, 27, 2, 0, 0, 0, 0.00, 0.00, 2, 0, '2026-12-23 13:40:19.066762'),
+	(114, 10, 18, 0, 1, 0, 0, 0.00, 0.00, 2, 1, '2026-12-23 13:40:19.066762'),
+	(115, 9, 29, 0, 0, 0, 22, 55.00, 41.00, 10, 0, '2026-12-23 13:43:18.086736'),
+	(116, 9, 16, 0, 0, 0, 0, 0.00, 0.00, 4, 1, '2026-12-23 13:43:18.086736'),
+	(117, 9, 25, 3, 2, 1, 0, 0.00, 0.00, 2, 0, '2026-12-23 13:43:18.086736'),
+	(118, 9, 21, 0, 0, 0, 1, 100.00, 0.00, 0, 0, '2026-12-23 13:43:18.086736'),
+	(119, 9, 26, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-12-23 13:43:18.086736'),
+	(120, 9, 19, 15, 0, 1, 0, 0.00, 0.00, 10, 6, '2026-12-23 13:43:18.086736'),
+	(121, 9, 22, 7, 0, 0, 31, 71.00, 28.00, 11, 2, '2026-12-23 13:43:18.086736'),
+	(122, 9, 23, 12, 2, 1, 9, 33.00, 22.00, 3, 4, '2026-12-23 13:43:18.086736'),
+	(123, 9, 17, 2, 0, 0, 0, 0.00, 0.00, 0, 1, '2026-12-23 13:43:18.086736'),
+	(124, 9, 30, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-12-23 13:43:18.086736'),
+	(125, 9, 27, 13, 6, 0, 0, 0.00, 0.00, 1, 4, '2026-12-23 13:43:18.086736'),
+	(126, 9, 18, 0, 0, 1, 0, 0.00, 0.00, 3, 1, '2026-12-23 13:43:18.086736'),
+	(127, 11, 29, 0, 0, 0, 25, 60.00, 32.00, 12, 2, '2026-12-23 13:44:35.961907'),
+	(128, 11, 25, 8, 5, 0, 0, 0.00, 0.00, 0, 3, '2026-12-23 13:44:35.961907'),
+	(129, 11, 21, 12, 1, 0, 17, 53.00, 24.00, 8, 8, '2026-12-23 13:44:35.961907'),
+	(130, 11, 26, 0, 0, 0, 0, 0.00, 0.00, 0, 0, '2026-12-23 13:44:35.961907'),
+	(131, 11, 19, 12, 1, 1, 0, 0.00, 0.00, 13, 5, '2026-12-23 13:44:35.961907'),
+	(132, 11, 22, 0, 0, 0, 10, 60.00, 40.00, 4, 2, '2026-12-23 13:44:35.961907'),
+	(133, 11, 23, 18, 0, 0, 26, 42.00, 27.00, 5, 5, '2026-12-23 13:44:35.961907'),
+	(134, 11, 17, 2, 0, 0, 0, 0.00, 0.00, 8, 0, '2026-12-23 13:44:35.961907'),
+	(135, 11, 30, 0, 0, 0, 4, 50.00, 0.00, 2, 0, '2026-12-23 13:44:35.961907'),
+	(136, 11, 27, 4, 1, 2, 0, 0.00, 0.00, 4, 1, '2026-12-23 13:44:35.961907'),
+	(137, 11, 18, 0, 0, 0, 0, 0.00, 0.00, 2, 0, '2026-12-23 13:44:35.961907'),
+	(138, 12, 29, 0, 0, 0, 32, 66.00, 47.00, 9, 1, '2026-12-23 13:45:53.395159'),
+	(139, 12, 25, 8, 2, 0, 0, 0.00, 0.00, 6, 2, '2026-12-23 13:45:53.395159'),
+	(140, 12, 21, 9, 0, 0, 18, 17.00, 11.00, 3, 4, '2026-12-23 13:45:53.395159'),
+	(141, 12, 26, 0, 0, 0, 0, 0.00, 0.00, 1, 0, '2026-12-23 13:45:53.395159'),
+	(142, 12, 19, 16, 1, 1, 0, 0.00, 0.00, 13, 9, '2026-12-23 13:45:53.395159'),
+	(143, 12, 23, 14, 2, 0, 15, 27.00, 27.00, 9, 4, '2026-12-23 13:45:53.395159'),
+	(144, 12, 17, 0, 0, 0, 0, 0.00, 0.00, 2, 0, '2026-12-23 13:45:53.395159'),
+	(145, 12, 24, 3, 2, 0, 13, 62.00, 38.00, 5, 2, '2026-12-23 13:45:53.395159'),
+	(146, 12, 30, 0, 0, 0, 3, 0.00, 0.00, 1, 0, '2026-12-23 13:45:53.395159'),
+	(147, 12, 27, 5, 1, 0, 0, 0.00, 0.00, 4, 2, '2026-12-23 13:45:53.395159'),
+	(148, 12, 18, 1, 1, 0, 0, 0.00, 0.00, 7, 1, '2026-12-23 13:45:53.395159');
+
+
+--
+-- Name: adversarios_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"public"."adversarios_id_seq"', 11, true);
+
+
+--
+-- Name: competicoes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"public"."competicoes_id_seq"', 6, true);
+
+
+--
+-- Name: jogadoras_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"public"."jogadoras_id_seq"', 30, true);
+
+
+--
+-- Name: participacoes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"public"."participacoes_id_seq"', 148, true);
+
+
+--
+-- Name: partidas_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"public"."partidas_id_seq"', 13, true);
+
+
+--
+-- PostgreSQL database dump complete
+--
+
+-- \unrestrict Vr5vlX6DLZUiDFBEhR2D0oVGQgyjoxNLLCEeBVils2ZIeA0rXmJxzq1eYn1Ckii
+
+RESET ALL;
