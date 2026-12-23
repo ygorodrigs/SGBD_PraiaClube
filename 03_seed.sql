@@ -1,30 +1,3 @@
-SET session_replication_role = replica;
-
---
--- PostgreSQL database dump
---
-
--- \restrict Vr5vlX6DLZUiDFBEhR2D0oVGQgyjoxNLLCEeBVils2ZIeA0rXmJxzq1eYn1Ckii
-
--- Dumped from database version 17.11
--- Dumped by pg_dump version 17.12
-
-SET statement_timeout = 0;
-SET lock_timeout = 0;
-SET idle_in_transaction_session_timeout = 0;
-SET transaction_timeout = 0;
-SET client_encoding = 'UTF8';
-SET standard_conforming_strings = on;
-SELECT pg_catalog.set_config('search_path', '', false);
-SET check_function_bodies = false;
-SET xmloption = content;
-SET client_min_messages = warning;
-SET row_security = off;
-
---
--- Data for Name: adversarios; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
 INSERT INTO "public"."adversarios" ("id", "time", "nivel", "estado", "ginasio", "cidade") VALUES
 	(1, 'ABEL Moda Vôlei Brusque', 'desafiante', 'SC', 'Sesi Brusque', 'Brusque'),
 	(2, 'Batavo Mackenzie', 'competitiva', 'MG', 'Ginásio do Mackenzie', 'Belo Horizonte'),
@@ -38,20 +11,10 @@ INSERT INTO "public"."adversarios" ("id", "time", "nivel", "estado", "ginasio", 
 	(10, 'Sesc RJ Flamengo', 'favorita', 'RJ', 'Ginásio do Tijuca Tênis Clube', 'Rio de Janeiro'),
 	(11, 'Sesi Vôlei Bauru', 'competitiva', 'SP', 'Arena Paulo Skaf', 'Bauru');
 
-
---
--- Data for Name: competicoes; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
 INSERT INTO "public"."competicoes" ("id", "nome") VALUES
 	(4, 'SuperCopa'),
 	(5, 'Superliga'),
 	(6, 'Copa Brasil');
-
-
---
--- Data for Name: jogadoras; Type: TABLE DATA; Schema: public; Owner: postgres
---
 
 INSERT INTO "public"."jogadoras" ("id", "nome", "data_nasc", "nacionalidade", "numero_camisa", "posicao", "altura") VALUES
 	(16, 'Macris', '1989-03-03', 'Brasil', 3, 'levantadora', 1.78),
@@ -70,11 +33,6 @@ INSERT INTO "public"."jogadoras" ("id", "nome", "data_nasc", "nacionalidade", "n
 	(29, 'Natinha', '1997-04-10', 'Brasil', 2, 'líbero', 1.62),
 	(30, 'Suelen', '1987-10-04', 'Brasil', 17, 'líbero', 1.71);
 
-
---
--- Data for Name: partidas; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
 INSERT INTO "public"."partidas" ("id", "data_partida", "sets_time", "sets_adversario", "id_adversario", "id_competicao", "mando", "id_mvp", "cidade", "ginasio", "mvp_externo", "atualizado_em") VALUES
 	(2, '2026-10-20', 3, 0, 4, 5, 'casa', 17, 'Uberlândia', 'Arena Dentil', NULL, '2026-10-21 11:47:04.464572'),
 	(1, '2026-10-16', 0, 3, 7, 4, 'neutro', NULL, 'São Luís do Maranhão', 'Arena Castelinho', 'Tiffany', '2026-10-21 11:47:21.612617'),
@@ -88,11 +46,6 @@ INSERT INTO "public"."partidas" ("id", "data_partida", "sets_time", "sets_advers
 	(9, '2026-11-27', 3, 0, 7, 5, 'casa', 27, 'Uberlândia', 'Arena Dentil', NULL, '2026-12-23 13:43:18.086736'),
 	(11, '2026-12-14', 1, 3, 10, 5, 'fora', NULL, 'Rio de Janeiro', 'Ginásio do Tijuca Tênis Clube', 'Laís', '2026-12-23 13:44:35.961907'),
 	(12, '2026-12-21', 1, 3, 6, 5, 'fora', NULL, 'Belo Horizonte', 'Arena UniBH', 'Nyeme', '2026-12-23 13:45:53.395159');
-
-
---
--- Data for Name: participacoes; Type: TABLE DATA; Schema: public; Owner: postgres
---
 
 INSERT INTO "public"."participacoes" ("id", "id_partida", "id_jogadora", "ataques", "bloqueios", "aces", "passes_total", "passes_positivos", "passes_perfeitos", "defesas", "erros", "atualizado_em") VALUES
 	(2, 1, 16, 0, 0, 0, 0, 0.00, 0.00, 4, 0, '2026-10-18 21:38:20.889562'),
@@ -231,46 +184,8 @@ INSERT INTO "public"."participacoes" ("id", "id_partida", "id_jogadora", "ataque
 	(147, 12, 27, 5, 1, 0, 0, 0.00, 0.00, 4, 2, '2026-12-23 13:45:53.395159'),
 	(148, 12, 18, 1, 1, 0, 0, 0.00, 0.00, 7, 1, '2026-12-23 13:45:53.395159');
 
-
---
--- Name: adversarios_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
 SELECT pg_catalog.setval('"public"."adversarios_id_seq"', 11, true);
-
-
---
--- Name: competicoes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
 SELECT pg_catalog.setval('"public"."competicoes_id_seq"', 6, true);
-
-
---
--- Name: jogadoras_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
 SELECT pg_catalog.setval('"public"."jogadoras_id_seq"', 30, true);
-
-
---
--- Name: participacoes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
 SELECT pg_catalog.setval('"public"."participacoes_id_seq"', 148, true);
-
-
---
--- Name: partidas_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
-SELECT pg_catalog.setval('"public"."partidas_id_seq"', 13, true);
-
-
---
--- PostgreSQL database dump complete
---
-
--- \unrestrict Vr5vlX6DLZUiDFBEhR2D0oVGQgyjoxNLLCEeBVils2ZIeA0rXmJxzq1eYn1Ckii
-
-RESET ALL;
+SELECT pg_catalog.setval('"public"."partidas_id_seq"', 12, true);

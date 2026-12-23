@@ -84,11 +84,17 @@ Também restaura as sequências para continuar os IDs após os registros inserid
 
 ## Segurança e acesso
 
-O schema ativa Row Level Security nas cinco tabelas. Os scripts concedem acesso
-às funções, tabelas e sequências aos papéis `postgres`, `anon`,
-`authenticated` e `service_role`. Como não são criadas políticas RLS nos
-arquivos, revise as políticas antes de disponibilizar o banco em ambiente
-de produção.
+O schema ativa Row Level Security nas cinco tabelas. O papel `anon` não recebe
+acesso ao schema, às tabelas, às sequências ou às funções.
+
+O papel `authenticated` recebe acesso às tabelas e sequências somente quando
+`auth.uid()` identifica uma sessão com login. Cada tabela possui uma política
+RLS para permitir operações de leitura e escrita nesse caso. O papel
+`service_role` mantém acesso administrativo.
+
+Qualquer usuário que consiga autenticar no Supabase terá acesso aos dados.
+Se o acesso deve ser limitado a pessoas específicas, adicione uma tabela de
+autorização ou uma regra baseada em `auth.uid()` antes de publicar o projeto.
 
 ## Consulta disponível
 
