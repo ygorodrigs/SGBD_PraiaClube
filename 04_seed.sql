@@ -1,3 +1,4 @@
+-- Dados iniciais (executar em banco vazio)
 INSERT INTO "public"."adversarios" ("id", "time", "nivel", "estado", "ginasio", "cidade") VALUES
 	(1, 'ABEL Moda Vôlei Brusque', 'desafiante', 'SC', 'Sesi Brusque', 'Brusque'),
 	(2, 'Batavo Mackenzie', 'competitiva', 'MG', 'Ginásio do Mackenzie', 'Belo Horizonte'),
@@ -184,8 +185,9 @@ INSERT INTO "public"."participacoes" ("id", "id_partida", "id_jogadora", "ataque
 	(147, 12, 27, 5, 1, 0, 0, 0.00, 0.00, 4, 2, '2026-12-23 13:45:53.395159'),
 	(148, 12, 18, 1, 1, 0, 0, 0.00, 0.00, 7, 1, '2026-12-23 13:45:53.395159');
 
-SELECT pg_catalog.setval('"public"."adversarios_id_seq"', 11, true);
-SELECT pg_catalog.setval('"public"."competicoes_id_seq"', 6, true);
-SELECT pg_catalog.setval('"public"."jogadoras_id_seq"', 30, true);
-SELECT pg_catalog.setval('"public"."participacoes_id_seq"', 148, true);
-SELECT pg_catalog.setval('"public"."partidas_id_seq"', 12, true);
+-- Continua os IDs a partir dos dados inseridos
+SELECT setval(pg_get_serial_sequence('adversarios', 'id'), (SELECT max(id) FROM adversarios));
+SELECT setval(pg_get_serial_sequence('competicoes', 'id'), (SELECT max(id) FROM competicoes));
+SELECT setval(pg_get_serial_sequence('jogadoras', 'id'), (SELECT max(id) FROM jogadoras));
+SELECT setval(pg_get_serial_sequence('partidas', 'id'), (SELECT max(id) FROM partidas));
+SELECT setval(pg_get_serial_sequence('participacoes', 'id'), (SELECT max(id) FROM participacoes));
