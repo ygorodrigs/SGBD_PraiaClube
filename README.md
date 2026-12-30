@@ -1,8 +1,16 @@
 # SGBD Praia Clube
 
 Banco de dados PostgreSQL (Supabase) para registrar partidas e estatísticas do
-time de vôlei do Praia Clube. Projeto de estudo, sem vínculo oficial com o clube,
-feito por um estudante de Sistemas para Internet do IFTM, com apoio de IA.
+time de vôlei feminino Dentil Praia Clube nas competições nacionais: Supercopa,
+Superliga e Copa Brasil.
+
+É um projeto de estudo, sem vínculo oficial com o clube, feito por um estudante
+de Sistemas para Internet do IFTM (Campus Uberlândia Centro), com apoio de IA
+(Claude e Copilot).
+
+## Objetivo
+
+Analisar dados e estatísticas da equipe e praticar SQL e banco de dados.
 
 ## Modelo de dados
 
@@ -29,23 +37,23 @@ erDiagram
 
 Em um projeto Supabase vazio, execute no SQL Editor, nesta ordem:
 
-1. `01_schema.sql`
-2. `02_funcoes_gatilhos.sql`
-3. `03_seguranca_supabase.sql`
-4. `04_seed.sql`
-5. `06_escalacoes.sql`
-6. `07_dados_1turno_superliga.sql`
-7. `08_dados_supercopa.sql`
+| Arquivo | Conteúdo |
+| --- | --- |
+| `01_criacao.sql` | Criação das tabelas iniciais |
+| `02_gatilhos.sql` | Funções e gatilhos |
+| `03_insercoes.sql` | Inserção dos dados iniciais |
+| `04_atualizacoes.sql` | Evolução do banco: estatísticas de ataque, escalações e substituições |
+| `05_seguranca.sql` | Row Level Security (somente Supabase) |
+| `06_consultas.sql` | Exemplos de consultas |
 
-Em PostgreSQL puro (versão 14 ou superior), pule o passo 3 e remova o trecho de segurança
-(do primeiro `ENABLE ROW LEVEL SECURITY` até o fim) de `06_escalacoes.sql`.
+Em PostgreSQL puro (versão 14 ou superior), pule o `05_seguranca.sql`.
 
 **Atenção:** todo usuário autenticado pode ler, alterar e apagar os dados.
 Desative o cadastro aberto de usuários no Supabase.
 
 ## Resultados (12 partidas, até 21/12/2026)
 
-Consultas em `05_consultas.sql`.
+Consultas em `06_consultas.sql`.
 
 | Jogadora | Pontos | Média por participação |
 | --- | --- | --- |

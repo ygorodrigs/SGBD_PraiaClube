@@ -34,3 +34,17 @@ GRANT ALL ON participacoes TO authenticated, service_role;
 CREATE POLICY participacoes_authenticated_all ON participacoes FOR ALL TO authenticated
     USING ((SELECT auth.uid()) IS NOT NULL)
     WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+
+ALTER TABLE escalacoes ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON escalacoes FROM anon;
+GRANT ALL ON escalacoes TO authenticated, service_role;
+CREATE POLICY escalacoes_authenticated_all ON escalacoes FOR ALL TO authenticated
+    USING ((SELECT auth.uid()) IS NOT NULL)
+    WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
+
+ALTER TABLE substituicoes ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON substituicoes FROM anon;
+GRANT ALL ON substituicoes TO authenticated, service_role;
+CREATE POLICY substituicoes_authenticated_all ON substituicoes FOR ALL TO authenticated
+    USING ((SELECT auth.uid()) IS NOT NULL)
+    WITH CHECK ((SELECT auth.uid()) IS NOT NULL);
